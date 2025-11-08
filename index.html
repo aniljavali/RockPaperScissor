@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - Hand Gesture Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Rock Paper Scissors</h1>
+        <p class="subtitle">Play with hand gestures!</p>
+
+        <div class="game-area">
+            <!-- Webcam Video Section -->
+            <div class="video-section">
+                <h2>Your Camera</h2>
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+                <div class="detected-gesture">
+                    <p>Detected: <span id="gestureDisplay">None</span></p>
+                </div>
+            </div>
+
+            <!-- Game Control Section -->
+            <div class="game-control">
+                <div class="countdown-display" id="countdownDisplay"></div>
+                <button id="playButton" class="play-button">▶️ Play</button>
+                <div class="game-status" id="gameStatus"></div>
+
+                <div class="result-section" id="resultSection">
+                    <div class="player-choice">
+                        <h3>You</h3>
+                        <div class="choice-display" id="playerChoice"></div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="computer-choice">
+                        <h3>Computer</h3>
+                        <div class="choice-display" id="computerChoice"></div>
+                    </div>
+                </div>
+                <div class="winner-display" id="winnerDisplay"></div>
+            </div>
+        </div>
+
+        <!-- Game Log Section -->
+        <div class="log-section">
+            <h2>📋 Game Log</h2>
+            <div class="log-container" id="logContainer">
+                <p class="log-entry">Ready to play! Click "Play" to start.</p>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>How to Play:</h3>
+            <ul>
+                <li>✋ <strong>Rock:</strong> Make a fist</li>
+                <li>🖐️ <strong>Paper:</strong> Open hand with fingers spread</li>
+                <li>✌️ <strong>Scissors:</strong> Show two fingers (peace sign)</li>
+                <li>🎯 Click "Play" and show your gesture within 3 seconds!</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Load TensorFlow.js and HandPose -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.0"></script>
+
+    <script src="game.js"></script>
+</body>
+</html>
