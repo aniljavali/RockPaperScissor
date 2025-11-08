@@ -180,17 +180,40 @@ function detectGesture(hand) {
     const ringTip = keypoints[16];
     const pinkyTip = keypoints[20];
 
-    const indexBase = keypoints[5];
-    const middleBase = keypoints[9];
-    const ringBase = keypoints[13];
-    const pinkyBase = keypoints[17];
+    const thumbMCP = keypoints[2];  // Thumb knuckle
+    const indexMCP = keypoints[5];  // Index knuckle
+    const middleMCP = keypoints[9];  // Middle knuckle
+    const ringMCP = keypoints[13];  // Ring knuckle
+    const pinkyMCP = keypoints[17];  // Pinky knuckle
     const wrist = keypoints[0];
 
-    // Calculate if fingers are extended
-    const indexExtended = indexTip.y < indexBase.y;
-    const middleExtended = middleTip.y < middleBase.y;
-    const ringExtended = ringTip.y < ringBase.y;
-    const pinkyExtended = pinkyTip.y < pinkyBase.y;
+    // Helper function to calculate distance between two points
+    function distance(p1, p2) {
+        return Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
+    }
+
+    // Calculate if fingers are extended based on distance from wrist
+    // A finger is extended if tip is significantly farther from wrist than its MCP joint
+    const indexTipDist = distance(indexTip, wrist);
+    const indexMCPDist = distance(indexMCP, wrist);
+    const indexExtended = indexTipDist > indexMCPDist * 1.2;
+
+    const middleTipDist = distance(middleTip, wrist);
+    const middleMCPDist = distance(middleMCP, wrist);
+    const middleExtended = middleTipDist > middleMCPDist * 1.2;
+
+    const ringTipDist = distance(ringTip, wrist);
+    const ringMCPDist = distance(ringMCP, wrist);
+    const ringExtended = ringTipDist > ringMCPDist * 1.2;
+
+    const pinkyTipDist = distance(pinkyTip, wrist);
+    const pinkyMCPDist = distance(pinkyMCP, wrist);
+    const pinkyExtended = pinkyTipDist > pinkyMCPDist * 1.2;
+
+    // Thumb detection (different joint structure)
+    const thumbTipDist = distance(thumbTip, wrist);
+    const thumbMCPDist = distance(thumbMCP, wrist);
+    const thumbExtended = thumbTipDist > thumbMCPDist * 1.3;
 
     const extendedFingers = [
         indexExtended,
@@ -199,9 +222,9 @@ function detectGesture(hand) {
         pinkyExtended
     ].filter(Boolean).length;
 
-    // Detect gestures
-    // Rock: All fingers closed (fist)
-    if (extendedFingers === 0) {
+    // Detect gestures with improved logic
+    // Rock: All fingers closed (fist) - no fingers extended or max 1
+    if (extendedFingers <= 1 && !thumbExtended) {
         return 'rock';
     }
 
@@ -210,7 +233,7 @@ function detectGesture(hand) {
         return 'scissors';
     }
 
-    // Paper: All or most fingers extended (open hand)
+    // Paper: All or most fingers extended (open hand) - at least 3 fingers
     if (extendedFingers >= 3) {
         return 'paper';
     }
